@@ -1,26 +1,102 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ece5d3"><meta name="description" content="A round-based chain reaction game. Place a spark, follow the chain, and build toward the last core.">
-<title>Chain Reaction · Survival</title><link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ece5d3">
+<meta name="description" content="One spark changes everything. Build a run in endless Survival or solve a collection of hand-built chain reaction puzzles.">
+<title>Chain Reaction</title>
+<link rel="stylesheet" href="style.css?v=endless-100-1">
 </head>
 <body>
 <main>
-<header class="top"><a class="logo" href="./" aria-label="Chain Reaction"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M5 22a11 11 0 0 1 15-15m-8 20a11 11 0 0 0 15-15M16 16l9-9"/><circle cx="16" cy="16" r="2"/><circle cx="26" cy="6" r="2"/></svg><span>Chain Reaction</span></a><nav aria-label="Game modes"><button id="runTab" type="button" aria-pressed="true">Survival</button><button id="trialTab" type="button" aria-pressed="false">Puzzle</button><button id="sound" type="button" aria-pressed="false">Sound off</button></nav></header>
-<section class="play" aria-label="Chain Reaction game"><div class="intro"><div><p class="eyebrow" id="chapter">SURVIVAL / 01</p><h1 id="title">Warm Start</h1></div><p id="brief">Pop 10. Clearing the whole board is a bonus.</p></div>
-<div class="stats" aria-label="Round counters"><div><span id="poppedLabel">POPPED</span><b id="popped">0 / 10</b></div><div><span>SPARKS</span><b id="sparks">● ● ●</b></div><div><span id="thirdLabel">HULL</span><b id="third">3 / 3</b></div></div>
-<div class="display"><canvas id="field" width="640" height="400" tabindex="0" aria-label="Aim with pointer or arrow keys. Press Space or Enter to fire."></canvas>
-<span id="chain" class="mote" aria-hidden="true"></span>
-</div>
-<div class="readout"><span id="status" aria-live="polite">Click the field to spark a chain.</span><span id="best">BEST 0</span></div>
-<div class="legend" aria-label="Board key"><span><i></i> Node</span><span><i class="diamond"></i> Relay</span><span><i class="square"></i> Insulator</span><span><i class="ring"></i> Core</span></div>
-</section>
-<section id="actions" aria-label="Round actions" hidden></section>
-<p id="build" hidden></p>
-<details id="bench"><summary>Loadouts &amp; controls</summary><p>Click or tap to place a spark. On keyboard, focus the field, use the arrow keys, then press Space or Enter. Spark reach is shown by the dashed circle.</p><div id="loadouts"></div></details>
-<footer><a href="https://github.com/Ryambriel/chain-reaction-play">GitHub</a></footer>
+  <section id="mainMenu" class="menu-page" aria-labelledby="menuHeading">
+    <header class="edition"><span>CHAIN REACTION</span><span>PLAY SELECT</span></header>
+    <div class="cover">
+      <div class="cover-art" aria-hidden="true">
+        <svg viewBox="0 0 700 380" preserveAspectRatio="xMidYMid slice" role="presentation">
+          <defs>
+            <pattern id="coverGrid" width="31" height="31" patternUnits="userSpaceOnUse"><path d="M31 0H0V31" fill="none" stroke="#3c455b" stroke-width=".7"/></pattern>
+          </defs>
+          <rect width="700" height="380" fill="url(#coverGrid)"/>
+          <path d="M421 28h15m-7-7v15M658 332h17m-9-8v16M657 42h18m-9-9v18" fill="none" stroke="#76839c"/>
+          <circle cx="560" cy="201" r="115" fill="none" stroke="#7a879c" opacity=".5" stroke-dasharray="4 7"/>
+          <circle cx="560" cy="201" r="78" fill="none" stroke="#9e756f" opacity=".72" stroke-dasharray="4 6"/>
+          <path d="M407 82 480 114 560 201 641 167 683 107m-123 94-73 64-93 21m93-21 46 61 63 25m-36-150 40-81-7-63m7 63 50-59m-90 140 69 77 56 24m-56-24 11 66m-240-58-22 38m108-238 18 47m-106 29 34 43m161 83 15 25" fill="none" stroke="#8997b2" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+          <g fill="#efe5cb">
+            <circle cx="407" cy="82" r="5"/><circle cx="438" cy="61" r="4"/><circle cx="480" cy="114" r="5"/><circle cx="498" cy="161" r="3"/><circle cx="400" cy="161" r="3"/><circle cx="434" cy="204" r="4"/><circle cx="487" cy="265" r="5"/><circle cx="394" cy="286" r="4"/><circle cx="372" cy="324" r="3"/><circle cx="533" cy="326" r="5"/><circle cx="596" cy="351" r="4"/><circle cx="625" cy="337" r="3"/><circle cx="629" cy="278" r="4"/><circle cx="640" cy="344" r="3"/><circle cx="685" cy="302" r="3"/><circle cx="641" cy="167" r="5"/><circle cx="683" cy="107" r="4"/><circle cx="593" cy="57" r="3"/><circle cx="650" cy="61" r="3"/>
+          </g>
+          <rect x="595" y="115" width="10" height="10" fill="#ffb489" transform="rotate(45 600 120)"/>
+          <circle cx="560" cy="201" r="20" fill="#232839" stroke="#ffa57c" stroke-width="2"/>
+          <circle cx="560" cy="201" r="11" fill="none" stroke="#ffa57c" stroke-width="1.5"/>
+          <circle cx="560" cy="201" r="4" fill="#ffa57c"/>
+        </svg>
+      </div>
+      <div class="cover-copy">
+        <p class="stamp">THE CHAIN STARTS HERE</p>
+        <h1 id="menuHeading" tabindex="-1">Chain<br>Reaction<span>.</span></h1>
+        <p>Pick your spot. Drop a spark. See how far it goes.</p>
+      </div>
+      <div class="cover-label" aria-hidden="true"><span>FIG 01</span> / A SINGLE SPARK</div>
+    </div>
+
+    <div class="mode-picker" aria-label="Game modes">
+      <button id="runTab" class="mode-card" type="button">
+        <span class="mode-tag">01 / ENDLESS</span>
+        <span class="mode-name">Survival</span>
+        <span class="mode-desc">Choose upgrades, break through bosses, and see how long your run lasts.</span>
+        <span class="mode-meta" id="survivalMeta">Start a run</span>
+        <span class="mode-go" aria-hidden="true">↗</span>
+      </button>
+      <button id="trialTab" class="mode-card" type="button">
+        <span class="mode-tag">02 / LEVEL SELECT</span>
+        <span class="mode-name">Puzzle Library</span>
+        <span class="mode-desc">Take on fixed boards and earn three stars by clearing them in fewer shots.</span>
+        <span class="mode-meta" id="puzzleMeta">Browse puzzles</span>
+        <span class="mode-go" aria-hidden="true">↗</span>
+      </button>
+    </div>
+
+    <footer class="menu-footer"><a href="https://github.com/Ryambriel/chain-reaction-play">GitHub</a></footer>
+  </section>
+
+  <section id="puzzleMenu" class="menu-page" aria-labelledby="puzzleHeading" hidden>
+    <header class="edition library-bar"><button id="puzzleBack" class="back" type="button"><span aria-hidden="true">←</span> Main menu</button><span>CHAIN REACTION</span></header>
+    <div class="library-heading"><div><p class="stamp">02 / LEVEL SELECT</p><h1 id="puzzleHeading" tabindex="-1">Puzzle Library<span>.</span></h1></div>
+      <p>Fixed layouts, limited sparks. Find the line that clears every node.</p></div>
+    <div id="puzzleChapters" class="library-filter"></div>
+    <div id="puzzleList" class="puzzle-grid"></div>
+  </section>
+
+  <section id="gameScreen" aria-labelledby="title" hidden>
+    <header class="game-top">
+      <button id="home" class="back" type="button"><span aria-hidden="true">←</span> Menu</button>
+      <span class="game-brand" aria-hidden="true">CHAIN REACTION</span>
+      <span class="toolbar-actions"><button id="sound" type="button" aria-pressed="false">Sound off</button><button id="fullscreen" type="button" aria-pressed="false" hidden>Full screen</button></span>
+    </header>
+    <div class="game-layout">
+      <section class="play" aria-label="Chain Reaction game">
+        <div class="intro"><div><p class="eyebrow" id="chapter">SURVIVAL / 01</p><h1 id="title">Warm Start</h1></div><p id="brief">Pop 10. Clearing the whole board is a bonus.</p></div>
+        <div class="stats" aria-label="Round counters">
+          <div><span id="poppedLabel">POPPED</span><b id="popped">0 / 10</b></div>
+          <div><span>SPARKS</span><b id="sparks">● ● ●</b></div>
+          <div><span id="thirdLabel">HULL</span><b id="third">3 / 3</b></div>
+        </div>
+        <div class="display">
+          <canvas id="field" width="640" height="400" tabindex="0" aria-label="Aim with pointer or arrow keys. Press Space or Enter to fire."></canvas>
+          <span id="chain" class="mote" aria-hidden="true"></span>
+        </div>
+        <div class="readout"><span id="status" aria-live="polite">Click the field to spark a chain.</span><span id="best">BEST 0</span></div>
+        <div class="legend" aria-label="Board key"><span><i></i> Node</span><span><i class="diamond"></i> Relay</span><span><i class="square"></i> Insulator</span><span><i class="ring"></i> Core</span></div>
+      </section>
+      <section id="actions" aria-label="Round actions" hidden></section>
+      <p id="build" hidden></p>
+      <details id="bench"><summary>Loadouts &amp; controls</summary><p>Click or tap to place a spark. On keyboard, focus the field, use the arrow keys, then press Space or Enter. Spark reach is shown by the dashed circle.</p><div id="loadouts"></div><button id="runReset" type="button" hidden>Start new run</button></details>
+    </div>
+  </section>
 </main>
-<script src="engine.js"></script><script src="ui.js"></script>
+<script src="engine.js?v=endless-100-1"></script>
+<script src="puzzles.js?v=endless-100-1"></script>
+<script src="ui.js?v=endless-100-1"></script>
 </body>
 </html>
