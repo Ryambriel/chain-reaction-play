@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ece5d3"><meta name="description" content="A round-based chain reaction game. Place a spark, follow the chain, and build toward the last core.">
+<title>Chain Reaction · Survival</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header class="top"><a class="logo" href="./" aria-label="Chain Reaction"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M5 22a11 11 0 0 1 15-15m-8 20a11 11 0 0 0 15-15M16 16l9-9"/><circle cx="16" cy="16" r="2"/><circle cx="26" cy="6" r="2"/></svg><span>Chain Reaction</span></a><nav aria-label="Game modes"><button id="runTab" type="button" aria-pressed="true">Survival</button><button id="trialTab" type="button" aria-pressed="false">Puzzle</button><button id="sound" type="button" aria-pressed="false">Sound off</button></nav></header>
+<section class="play" aria-label="Chain Reaction game"><div class="intro"><div><p class="eyebrow" id="chapter">SURVIVAL / 01</p><h1 id="title">Warm Start</h1></div><p id="brief">Pop 10. Clearing the whole board is a bonus.</p></div>
+<div class="stats" aria-label="Round counters"><div><span id="poppedLabel">POPPED</span><b id="popped">0 / 10</b></div><div><span>SPARKS</span><b id="sparks">● ● ●</b></div><div><span id="thirdLabel">HULL</span><b id="third">3 / 3</b></div></div>
+<div class="display"><canvas id="field" width="640" height="400" tabindex="0" aria-label="Aim with pointer or arrow keys. Press Space or Enter to fire."></canvas>
+<span id="chain" class="mote" aria-hidden="true"></span>
+</div>
+<div class="readout"><span id="status" aria-live="polite">Click the field to spark a chain.</span><span id="best">BEST 0</span></div>
+<div class="legend" aria-label="Board key"><span><i></i> Node</span><span><i class="diamond"></i> Relay</span><span><i class="square"></i> Insulator</span><span><i class="ring"></i> Core</span></div>
+</section>
+<section id="actions" aria-label="Round actions" hidden></section>
+<p id="build" hidden></p>
+<details id="bench"><summary>Loadouts &amp; controls</summary><p>Click or tap to place a spark. On keyboard, focus the field, use the arrow keys, then press Space or Enter. Spark reach is shown by the dashed circle.</p><div id="loadouts"></div></details>
+<footer><a href="https://github.com/Ryambriel/chain-reaction-play">GitHub</a></footer>
+</main>
+<script src="engine.js"></script><script src="ui.js"></script>
+</body>
+</html>
