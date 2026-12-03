@@ -191,7 +191,7 @@ function render(){
  $('title').textContent=trial?level.name:def[0];
  $('brief').textContent=trial?level.brief+' · ★★★ '+underPar(level.par)+'.':s.round===6?'Aim at each bank. Two Long Relay upgrades can bridge them from the middle.':def[1];
  $('popped').textContent=s.popped+' · goal '+s.goal;
- $('sparks').textContent=s.moves?'● '.repeat(Math.min(s.moves,7)).trim():'0';
+ $('sparks').textContent=s.moves>5?s.moves+' × ●':s.moves?'● '.repeat(s.moves).trim():'0';
  $('sparks').setAttribute('aria-label',s.moves+' sparks remaining');
  $('thirdLabel').textContent=s.boss?'CORE PLATES':trial?'BEST STARS':'HULL';
  $('third').textContent=s.boss?s.boss.hp+' / '+s.boss.max:trial?(profile.puzzleBest[s.puzzleId]||0)+' / 3':s.hull+' / 3';
