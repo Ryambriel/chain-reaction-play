@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#152329"><meta name="description" content="A quiet, continuous idle cascade game."><title>Chain Reaction</title><link rel="stylesheet" href="style.css">
+<body><main>
+<header><a class="wordmark" href="./">chain<span>reaction.</span></a><div class="tools"><button id="quiet" aria-pressed="false">Hide upgrades</button><button id="sound" aria-pressed="false">Sound off</button></div></header>
+<section class="machine" aria-label="Particle field">
+<div class="rail"><div class="bank"><span>CHARGE</span><strong id="bank">0</strong></div><div class="rhythm"><span>AUTO SPARK</span><progress id="auto" max="1" value="0" aria-label="Time until next automatic spark"></progress><small id="tempo"></small></div><div class="best"><span>BEST CHAIN</span><strong id="best">0</strong></div></div>
+<div class="field"><canvas id="field" tabindex="0" aria-label="Continuous particle field. Tap or press Space for an optional extra spark."></canvas><span class="field-mark" id="mark">DRIFT FIELD</span><span class="field-chain" id="chain"></span></div>
+<div class="strip"><span id="note">Watch it run, or tap to add a spark.</span><button id="spark">Extra spark</button></div>
+</section>
+<section class="bench" id="bench" aria-label="Upgrades"><h1>Tinker</h1><div id="upgrades"></div><div class="core" id="core" hidden><span id="core-note"></span><button id="prestige">Condense a core</button></div></section>
+<footer><span id="save">Saves on this device</span><a href="../pressure/puzzles/">Circuit Puzzles</a><a href="../pressure/survival/">Survival Lab</a><a href="../survival/">Classic modes</a><a href="../playtest-02/">Earlier builds</a><a href="https://github.com/Ryambriel/chain-reaction-play" target="_blank" rel="noopener noreferrer">GitHub</a></footer>
+</main><script src="engine.js"></script><script src="ui.js"></script></body></html>

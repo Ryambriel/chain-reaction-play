@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#141411"><meta name="description" content="A one-spark chain reaction arcade game."><title>Chain Reaction</title><link rel="stylesheet" href="style.css">
+<body><main>
+<header><a class="wordmark" href="./" aria-label="Chain Reaction home">chain<span>reaction.</span></a><div class="toggles"><button id="loop" type="button" aria-pressed="false" hidden>Auto off</button><button id="sound" type="button" aria-pressed="false">Sound off</button></div></header>
+<section class="machine" aria-label="Particle machine">
+<div class="rail"><div class="stage-wrap"><span class="label">RECORD SIDE</span><strong id="name">Spool</strong></div><div class="stage-tabs" id="stages" aria-label="Boards"></div><div class="bank"><span class="label">CHARGE</span><strong id="bank">0</strong></div></div>
+<div class="field"><canvas id="field" tabindex="0" aria-label="Aim and release. Keyboard: arrows to aim and Space to spark."></canvas><div class="counter"><span id="phase">ONE SPARK</span><span id="count">0 / 25</span></div>
+<div class="intro" id="intro"><strong>One spark.</strong><small>Tap near a cluster. The rest is a chain reaction.</small></div>
+<div class="result" id="result" hidden><div id="verdict"></div><strong id="score"></strong><small id="reward"></small><div class="actions"><button id="again">Play again</button><button id="shop">Tinker</button><button id="forward" hidden>Next board</button></div></div>
+</div>
+<div class="strip"><span id="goal"></span><span id="personal"></span></div>
+</section>
+<section class="shop" id="bench" hidden aria-label="Upgrade bench"><div class="bench-title"><div><span class="label">BETWEEN ROUNDS</span><h2>Tinker</h2></div><button id="back">Back to the field</button></div><div id="upgrades"></div></section>
+<footer><span id="save">Saves on this device</span><a href="../playtest-01/">Previous playtest</a><button id="reset">Reset</button></footer>
+</main><script src="engine.js"></script><script src="ui.js"></script></body></html>

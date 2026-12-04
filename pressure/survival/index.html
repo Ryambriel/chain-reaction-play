@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#151716">
+  <title>Survival Lab · Chain Reaction</title>
+  <link rel="stylesheet" href="../style.css?v=survival-wide-2">
+  <link rel="stylesheet" href="lab.css?v=survival-outlook-1">
+  <script src="../engine.js?v=survival-wide-2" defer></script>
+  <script src="loop.js?v=survival-outlook-1" defer></script>
+  <script src="play.js?v=survival-outlook-1" defer></script>
+</head>
+<body>
+  <main id="lab">
+    <section id="station" class="station" aria-labelledby="labTitle">
+      <header>
+        <p class="kicker">CHAIN REACTION <span> / </span> FIELD TEST</p>
+        <h1 id="labTitle">Survival <span>Lab</span></h1>
+        <p class="deck">One run. Three hull. No final round.</p>
+      </header>
+      <div class="menu-controls">
+        <button id="resume" class="prime" type="button">Start run</button>
+        <button id="newRun" type="button" hidden>New run</button>
+      </div>
+      <p id="best" class="record">Best: no rounds cleared</p>
+      <div class="rule-grid">
+        <p><strong>01 · Arrows</strong>Choose a dot to fire. A spark follows the wires, one way.</p>
+        <p><strong>02 · Fuses</strong>Stop a burn by hitting its source before it fires. At five heat, you lose a hull.</p>
+        <p><strong>03 · Supplies</strong>Pick one supply between rounds. Every fourth round is a boss.</p>
+      </div>
+      <footer><a href="../puzzles/">Circuit Puzzles</a><a href="../">Fault Test</a><a href="../../survival/">Classic Survival</a></footer>
+    </section>
+
+    <section id="field" class="field" aria-label="Survival Lab active run" hidden>
+      <header class="playbar">
+        <button type="button" id="exit">Exit</button>
+        <div id="heading"><p id="round" class="kicker"></p><h2 id="name"></h2></div>
+        <div class="meters" aria-label="Run meters">
+          <div><span>HULL</span><strong id="hull"></strong></div>
+          <div><span>HEAT</span><strong id="heat"></strong></div>
+          <div><span>SPARKS</span><strong id="sparks"></strong></div>
+          <div><span id="goalLabel">DOTS</span><strong id="goal"></strong></div>
+        </div>
+      </header>
+      <div class="brief-line"><p id="brief" class="brief"></p><p id="shield" hidden>Heat shield ready</p></div>
+      <div id="desk" class="desk">
+        <svg id="board" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="group" aria-label="Playable circuit" aria-describedby="brief">
+          <defs>
+            <pattern id="pin-grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r=".85" fill="#30342d"/></pattern>
+          </defs>
+          <g id="circuit"></g>
+        </svg>
+      </div>
+      <section id="panel" class="panel" aria-label="Round controls" hidden>
+        <div class="panel-head"><h3 id="resolution"></h3><p id="recap"></p></div>
+        <div id="choices" class="choices"></div>
+        <p id="cooling" hidden></p>
+      </section>
+      <p id="legend" class="legend" aria-label="Board symbol key"></p>
+      <p id="announce" class="sr-only" aria-live="polite"></p>
+    </section>
+  </main>
+</body>
+</html>

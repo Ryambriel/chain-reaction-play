@@ -2,4 +2,6 @@
 
 [Play Chain Reaction](https://ryambriel.github.io/chain-reaction-play/)
 
-Play Endless Survival, or solve 100 fixed puzzles across ten chapters. Choose a mode from the main menu; the game keeps records and puzzle progress on your device.
+Choose [Circuit Puzzles](https://ryambriel.github.io/chain-reaction-play/pressure/puzzles/), [Survival Lab](https://ryambriel.github.io/chain-reaction-play/pressure/survival/), or [Classic modes](https://ryambriel.github.io/chain-reaction-play/survival/). Progress is saved in this browser for this site.
+
+This repository contains the static files served by GitHub Pages. The development repository stays private.

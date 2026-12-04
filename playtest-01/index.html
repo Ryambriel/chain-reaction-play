@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1014"><title>Chain Reaction</title><link rel="stylesheet" href="style.css">
+<body><main>
+<header><div class="brand"><span class="mark">✳</span> CHAIN REACTION <small>PLAYTEST 01</small></div><button id="sound" aria-pressed="false">Sound off</button></header>
+<div class="intro"><div><p class="eyebrow">PARTICLE LAB / FIELD TEST</p><h1>One spark.<br><em>See how far it goes.</em></h1></div><div class="objective"><span id="chapter"></span><strong id="target"></strong><progress id="progress" value="0" max="100"></progress><p id="next"></p></div></div>
+<div class="layout"><section class="game" aria-label="Reaction chamber">
+<div class="hud"><div><span>CHARGE</span><strong id="credits">0</strong></div><div><span>BEST CHAIN</span><strong id="best">0</strong></div><div><span>TOTAL HIT</span><strong id="hits">0</strong></div></div>
+<div class="field"><canvas id="field" tabindex="0" aria-label="Particle field. Tap a cluster to spark or press Space to spark a cluster."></canvas><div class="fieldtop"><span><i></i> <b id="chamber"></b></span><span id="chain">FIELD READY</span></div><div class="tutorial" id="tutorial"><b>Tap a cluster to spark it</b><span>Each particle you hit sets off its neighbours.</span><button id="first">Start a reaction</button></div></div>
+<div class="controls"><p id="cue" aria-live="polite">Aim at the tightest cluster.</p><button id="pulse">Spark a cluster <kbd>Space</kbd></button></div></section>
+<aside><div class="side-title"><div><p class="eyebrow">SPEND CHARGE</p><h2>Upgrades</h2></div><span>+</span></div><div id="upgrades"></div><div class="legend"><span><i></i> Spark</span><span><i></i> Nova</span><span><i></i> Prism</span></div></aside></div>
+<footer><span id="save">Progress saves on this device.</span><button id="reset">Reset playtest</button></footer>
+<dialog id="finish"><p class="eyebrow">LAB MILESTONE</p><h2>Critical mass.</h2><p id="summary"></p><p>You can keep upgrading and try to break your chain record.</p><button id="endless">Keep playing</button></dialog>
+<script src="engine.js"></script><script src="ui.js"></script></main></body></html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#151716">
+  <title>Circuit Puzzles · Chain Reaction</title>
+  <link rel="stylesheet" href="../style.css?v=circuit-wide-1">
+  <script src="../engine.js?v=circuit-wide-1" defer></script>
+  <script src="../puzzles.js?v=circuit-fuse-clarity-1" defer></script>
+  <script src="../track-art.js?v=circuit-tracks-1" defer></script>
+  <script src="../ui.js?v=circuit-tracks-1" defer></script>
+</head>
+<body class="circuit-campaign">
+  <main id="circuitShell">
+    <section id="circuitMenu" class="circuit-menu" aria-labelledby="campaignTitle">
+      <header>
+        <p class="series">CHAIN REACTION</p>
+        <h1 id="campaignTitle">Circuit <span>Puzzles</span></h1>
+        <p class="menu-deck">A few sparks. A board full of wires.</p>
+      </header>
+      <div class="menu-play"><button id="continueCircuit" type="button">Play</button><a class="menu-mode-link" href="../survival/">Survival Lab</a><button id="sound" type="button" aria-pressed="false">Sound off</button></div>
+      <div class="menu-index">
+        <header class="level-index-head"><h2>Level index</h2><p id="campaignProgress"></p></header>
+        <div id="puzzleIndex"></div>
+      </div>
+      <footer><a href="../">Fault Test</a><a href="../../survival/">Classic modes</a></footer>
+    </section>
+
+    <section id="circuitPlay" class="circuit-play" aria-label="Circuit Puzzles" hidden>
+      <header class="playbar">
+        <button id="exitCircuit" type="button">Exit</button>
+        <div class="level-heading"><span id="round"></span><h2 id="title"></h2></div>
+        <div class="play-tally"><span>SPARKS <strong id="sparks"></strong></span><span>DOTS <strong id="goal"></strong></span></div>
+        <button id="reset" type="button">Restart</button>
+      </header>
+
+      <section class="game" aria-label="Board">
+        <div class="board-brief">
+          <p id="brief"></p>
+          <p id="puzzleGoal"></p>
+        </div>
+        <div class="bezel">
+          <div class="board-frame"><canvas id="board" width="640" height="400" tabindex="0" aria-label="Chain Reaction playfield" aria-describedby="brief legend">Your browser does not support the playfield canvas.</canvas></div>
+        </div>
+        <div class="console">
+          <div class="feedback">
+            <p id="status" role="status" aria-live="polite"></p>
+            <p id="aimInfo" aria-live="off" hidden></p>
+            <button id="fire" type="button" hidden>Fire spark</button>
+          </div>
+          <div id="actions" aria-live="polite"></div>
+        </div>
+        <div id="legend" class="legend" aria-label="Playfield controls">
+          <span id="inputHint" class="input-tip"></span>
+        </div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
